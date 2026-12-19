@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #eaf2f1;
+  --color-canvas-deep: #dfe9e8;
+  --color-cream: #faf8f3;
+  --color-cream-muted: #f1eee7;
+  --color-cream-border: #d8d5cc;
+  --color-ink: #1f3138;
+  --color-ink-muted: #52676f;
+  --color-ink-soft: #71868d;
+  --color-sky-accent: #327db3;
+  --color-sky-accent-hover: #276898;
+  --color-sky-soft: #dfeff9;
+  --color-coral: #d96b59;
+  --color-coral-soft: #fbe8e4;
+  --color-amber: #c98833;
+  --color-amber-soft: #fbf0dd;
+  --color-sage: #3c8c72;
+  --color-sage-soft: #e0f1eb;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  input[type="range"] {
+    accent-color: #327db3;
+  }
+
+  /* Subtle daylight scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(31, 49, 56, 0.16);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(31, 49, 56, 0.28);
+  }
+}
+
+.studio-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-panel {
+  background-color: rgba(250, 248, 243, 0.96);
+  border-color: rgba(31, 49, 56, 0.12);
+}
+
+.studio-input {
+  background-color: #ffffff;
+  border: 1px solid rgba(31, 49, 56, 0.14);
+  color: #1f3138;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.studio-input:focus {
+  outline: none;
+  border-color: #327db3;
+  box-shadow: 0 0 0 2px rgba(50, 125, 179, 0.18);
+}
+
+.studio-btn {
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.studio-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
